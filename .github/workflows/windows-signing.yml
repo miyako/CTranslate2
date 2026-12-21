@@ -28,6 +28,8 @@ jobs:
           mkdir -p unsigned
           cp -- "CTranslate2/Resources/bin/Windows/ct2-server.exe" "unsigned/ct2-server.exe"
           cp -- "CTranslate2/Resources/bin/Windows/ct2-translator.exe" "unsigned/ct2-translator.exe"
+          cp -- "CTranslate2/Resources/bin/WindowsARM/ct2-server.exe" "unsigned/ct2-server-arm64.exe"
+          cp -- "CTranslate2/Resources/bin/WindowsARM/ct2-translator.exe" "unsigned/ct2-translator-arm64.exe"
       - name: Upload unsigned PE files
         id: unsigned
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -59,7 +61,7 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      SIGN_MAP: '[{"member": "CTranslate2.4dbase/Resources/bin/Windows/ct2-server.exe", "rel": "ct2-server.exe", "basename": "ct2-server.exe", "source": "CTranslate2/Resources/bin/Windows/ct2-server.exe"}, {"member": "CTranslate2.4dbase/Resources/bin/Windows/ct2-translator.exe", "rel": "ct2-translator.exe", "basename": "ct2-translator.exe", "source": "CTranslate2/Resources/bin/Windows/ct2-translator.exe"}]'
+      SIGN_MAP: '[{"member": "CTranslate2.4dbase/Resources/bin/Windows/ct2-server.exe", "rel": "ct2-server.exe", "basename": "ct2-server.exe", "source": "CTranslate2/Resources/bin/Windows/ct2-server.exe"}, {"member": "CTranslate2.4dbase/Resources/bin/Windows/ct2-translator.exe", "rel": "ct2-translator.exe", "basename": "ct2-translator.exe", "source": "CTranslate2/Resources/bin/Windows/ct2-translator.exe"}, {"member": "CTranslate2.4dbase/Resources/bin/WindowsARM/ct2-server.exe", "rel": "ct2-server-arm64.exe", "basename": "ct2-server-arm64.exe", "source": "CTranslate2/Resources/bin/WindowsARM/ct2-server.exe"}, {"member": "CTranslate2.4dbase/Resources/bin/WindowsARM/ct2-translator.exe", "rel": "ct2-translator-arm64.exe", "basename": "ct2-translator-arm64.exe", "source": "CTranslate2/Resources/bin/WindowsARM/ct2-translator.exe"}]'
       UNSIGNED_ARTIFACT_ID: ${{ needs.stage.outputs.artifact-id }}
       UNSIGNED_ARTIFACT_DIGEST: ${{ needs.stage.outputs.artifact-digest }}
     steps:
@@ -131,6 +133,8 @@ jobs:
           git checkout -b "${{ env.BRANCH }}"
           git add -- "CTranslate2/Resources/bin/Windows/ct2-server.exe" "CTranslate2/Resources/bin/Windows/ct2-server.exe.signing-evidence.json"
           git add -- "CTranslate2/Resources/bin/Windows/ct2-translator.exe" "CTranslate2/Resources/bin/Windows/ct2-translator.exe.signing-evidence.json"
+          git add -- "CTranslate2/Resources/bin/WindowsARM/ct2-server.exe" "CTranslate2/Resources/bin/WindowsARM/ct2-server.exe.signing-evidence.json"
+          git add -- "CTranslate2/Resources/bin/WindowsARM/ct2-translator.exe" "CTranslate2/Resources/bin/WindowsARM/ct2-translator.exe.signing-evidence.json"
           git diff --cached --quiet && { echo "No signed binary changes."; exit 0; }
           git commit -m "Sign committed Windows binaries"
           git push origin "HEAD:${{ env.BRANCH }}"
